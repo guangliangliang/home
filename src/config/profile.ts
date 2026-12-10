@@ -5,6 +5,12 @@ import qrBorderWatchman from "@/assets/image/qrcode/border-watchman.jpg";
 import qrVillageGuard from "@/assets/image/qrcode/village-guard.jpg";
 import qrIndustryCalculator from "@/assets/image/qrcode/industry-calculator.jpg";
 import qrParentToolkit from "@/assets/image/qrcode/parent-toolkit.jpg";
+import wxBerryRabbit from "@/assets/image/creative/wechat-berry-rabbit.png";
+import wxWuxing from "@/assets/image/creative/wechat-wuxing.png";
+import wxAnpai from "@/assets/image/creative/wechat-anpai.png";
+import dyTaotaoEmoji from "@/assets/image/creative/douyin-taotao-emoji.jpg";
+import dyBalloonEffect from "@/assets/image/creative/douyin-balloon-effect.jpg";
+import dyPenetrationEffect from "@/assets/image/creative/douyin-penetration-effect.jpg";
 import qrMingyuehou from "@/assets/image/qrcode/mingyuehou.jpg";
 export interface Project {
   name: string;
@@ -46,6 +52,30 @@ export interface WechatAccount {
   articles: WechatArticle[];
 }
 
+// 表情 / 特效条目（二维码卡片）
+export interface CreativeItem {
+  name: string;
+  description: string;
+  qrcode: string;
+  tags?: string[];
+}
+
+// 平台下的一个分类，如「微信表情」「微信表情包特效」
+export interface CreativeGroup {
+  title: string;
+  icon: string;
+  items: CreativeItem[];
+}
+
+// 平台模块，如「微信」「抖音」
+export interface CreativePlatform {
+  name: string;
+  icon: string;
+  scanHint: string;
+  theme: "wechat" | "douyin";
+  groups: CreativeGroup[];
+}
+
 export interface ProfileConfig {
   // 基本信息
   name: string;
@@ -69,6 +99,9 @@ export interface ProfileConfig {
 
   // 微信公众号与精选文章
   wechatAccount: WechatAccount;
+
+  // 表情 / 特效平台模块（微信、抖音 ...）
+  creativePlatforms: CreativePlatform[];
 
   // 备案信息
   icp: {
@@ -225,6 +258,89 @@ export const profileConfig: ProfileConfig = {
       },
     ],
   },
+  creativePlatforms: [
+    {
+      name: "微信表情与特效",
+      icon: "💬",
+      scanHint: "用微信扫一扫，添加表情 / 玩特效",
+      theme: "wechat",
+      groups: [
+        {
+          title: "微信表情",
+          icon: "🐰",
+          items: [
+            {
+              name: "莓莓垂耳兔",
+              description: "软萌垂耳兔表情包，草莓与爱心的甜甜日常",
+              qrcode: wxBerryRabbit,
+              tags: ["表情包", "可爱", "兔子"],
+            },
+          ],
+        },
+        {
+          title: "微信表情包特效",
+          icon: "✨",
+          items: [
+            {
+              name: "五行",
+              description: "五行主题特效，火焰缠绕的酷炫人像效果",
+              qrcode: wxWuxing,
+              tags: ["特效", "五行", "火焰"],
+            },
+            {
+              name: "安排",
+              description: "墨镜拳头表情，一句话把事情安排得明明白白",
+              qrcode: wxAnpai,
+              tags: ["特效", "搞怪", "安排"],
+            },
+          ],
+        },
+        {
+          title: "微信视频号特效",
+          icon: "🎬",
+          items: [],
+        },
+      ],
+    },
+    {
+      name: "抖音表情与特效",
+      icon: "🎵",
+      scanHint: "打开抖音搜索页扫一扫，解锁表情 / 特效",
+      theme: "douyin",
+      groups: [
+        {
+          title: "抖音表情包",
+          icon: "😀",
+          items: [
+            {
+              name: "兔耳桃桃的聊天日常",
+              description: "兔耳桃桃的精彩表情，聊天日常更有趣",
+              qrcode: dyTaotaoEmoji,
+              tags: ["表情包", "抖音", "桃桃"],
+            },
+          ],
+        },
+        {
+          title: "抖音特效",
+          icon: "🎇",
+          items: [
+            {
+              name: "夜市气球枪",
+              description: "夜市人气玩法，气球射击特效挑战",
+              qrcode: dyBalloonEffect,
+              tags: ["特效", "游戏", "气球枪"],
+            },
+            {
+              name: "一发穿缝",
+              description: "精准出击，一发穿缝的硬核特效挑战",
+              qrcode: dyPenetrationEffect,
+              tags: ["特效", "挑战", "精准"],
+            },
+          ],
+        },
+      ],
+    },
+  ],
   icp: {
     number: "京 ICP 备 2026005080 号",
     url: "https://beian.miit.gov.cn/",

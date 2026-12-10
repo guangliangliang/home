@@ -4,6 +4,7 @@ import { profileConfig } from "@/config/profile";
 import ThemeToggle from "@/components/ThemeToggle.vue";
 import VisualLab from "@/components/VisualLab.vue";
 import WechatAccount from "@/components/WechatAccount.vue";
+import CreativePlatforms from "@/components/CreativePlatforms.vue";
 import { usePageEffects } from "@/composables/usePageEffects";
 
 const page = ref<HTMLElement | null>(null);
@@ -22,6 +23,7 @@ const {
   skills,
   miniPrograms,
   wechatAccount,
+  creativePlatforms,
   icp,
 } = profileConfig;
 
@@ -219,6 +221,9 @@ const getParticleStyle = (i: number) => {
           </div>
         </div>
       </section>
+
+      <!-- 表情与特效平台（微信、抖音） -->
+      <CreativePlatforms :platforms="creativePlatforms" />
 
       <WechatAccount :account="wechatAccount" />
 
