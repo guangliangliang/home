@@ -12,6 +12,11 @@ import dyTaotaoEmoji from "@/assets/image/creative/douyin-taotao-emoji.jpg";
 import dyBalloonEffect from "@/assets/image/creative/douyin-balloon-effect.jpg";
 import dyPenetrationEffect from "@/assets/image/creative/douyin-penetration-effect.jpg";
 import qrMingyuehou from "@/assets/image/qrcode/mingyuehou.jpg";
+import dyVideo1 from "@/assets/image/douyin/video-1.png";
+import dyVideo2 from "@/assets/image/douyin/video-2.png";
+import dyVideo3 from "@/assets/image/douyin/video-3.png";
+import dyAvatar from "@/assets/image/douyin/avatar.png";
+import dyQrcode from "@/assets/image/douyin/qrcode.png";
 export interface Project {
   name: string;
   description: string;
@@ -50,6 +55,25 @@ export interface WechatAccount {
   qrcode: string;
   tags: string[];
   articles: WechatArticle[];
+}
+
+// 抖音精选视频
+export interface DouyinVideo {
+  title: string;
+  cover: string;
+  views: string;
+  url: string;
+}
+
+// 抖音账号模块
+export interface DouyinAccount {
+  name: string;
+  douyinId: string;
+  avatar: string;
+  description: string;
+  homepageUrl: string;
+  qrcode: string;
+  videos: DouyinVideo[];
 }
 
 // 表情 / 特效条目（二维码卡片）
@@ -102,6 +126,9 @@ export interface ProfileConfig {
 
   // 表情 / 特效平台模块（微信、抖音 ...）
   creativePlatforms: CreativePlatform[];
+
+  // 抖音账号与精选视频
+  douyinAccount: DouyinAccount;
 
   // 备案信息
   icp: {
@@ -341,6 +368,34 @@ export const profileConfig: ProfileConfig = {
       ],
     },
   ],
+  douyinAccount: {
+    name: "扫尘客",
+    douyinId: "69818824960",
+    avatar: dyAvatar,
+    description: "借几则寓言，聊人性与处世。",
+    homepageUrl: "https://www.douyin.com/user/MS4wLjABAAAAeFkN8OfXNLUycOWlakHQ887wUV89qfFlvAyPCgVzvXVxOUybS9UT77yeRAo-lmob?from_tab_name=main",
+    qrcode: dyQrcode,
+    videos: [
+      {
+        title: "别急证明",
+        cover: dyVideo1,
+        views: "",
+        url: "https://www.douyin.com/video/7682816231346359552",
+      },
+      {
+        title: "别造轮子",
+        cover: dyVideo2,
+        views: "",
+        url: "https://www.douyin.com/video/7683166796228169003",
+      },
+      {
+        title: "别怕开口",
+        cover: dyVideo3,
+        views: "",
+        url: "https://www.douyin.com/video/7682020607097163049",
+      },
+    ],
+  },
   icp: {
     number: "京 ICP 备 2026005080 号",
     url: "https://beian.miit.gov.cn/",

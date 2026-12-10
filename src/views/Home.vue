@@ -5,6 +5,7 @@ import ThemeToggle from "@/components/ThemeToggle.vue";
 import VisualLab from "@/components/VisualLab.vue";
 import WechatAccount from "@/components/WechatAccount.vue";
 import CreativePlatforms from "@/components/CreativePlatforms.vue";
+import DouyinVideos from "@/components/DouyinVideos.vue";
 import { usePageEffects } from "@/composables/usePageEffects";
 
 const page = ref<HTMLElement | null>(null);
@@ -24,6 +25,7 @@ const {
   miniPrograms,
   wechatAccount,
   creativePlatforms,
+  douyinAccount,
   icp,
 } = profileConfig;
 
@@ -144,6 +146,9 @@ const getParticleStyle = (i: number) => {
             <a href="#wechat-account" class="social-link" :aria-label="`查看微信公众号${wechatAccount.name}`">
               <span class="social-name">公众号 · {{ wechatAccount.name }}</span>
             </a>
+            <a href="#douyin-videos" class="social-link" :aria-label="`查看抖音${douyinAccount.name}精选视频`">
+              <span class="social-name">抖音 · {{ douyinAccount.name }}</span>
+            </a>
           </div>
       </header>
 
@@ -224,6 +229,8 @@ const getParticleStyle = (i: number) => {
 
       <!-- 表情与特效平台（微信、抖音） -->
       <CreativePlatforms :platforms="creativePlatforms" />
+
+      <DouyinVideos :account="douyinAccount" />
 
       <WechatAccount :account="wechatAccount" />
 
